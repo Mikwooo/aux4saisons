@@ -3,12 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\DailyBasket;
-use Illuminate\Http\Request;
 use App\Models\Reservation;
+use App\Mail\ReservationConfirmation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Mail;
 
 class ReservationController extends Controller
 {
-    // Affiche le panier du jour + le formulaire de réservation
+    /**
+     * Affiche le panier du jour + le formulaire de réservation
+     */
     public function show()
     {
         $panierDuJour = DailyBasket::where('is_active', true)
@@ -20,9 +25,12 @@ class ReservationController extends Controller
         ]);
     }
 
+    /**
+     * Enregistre une nouvelle réservation et envoie l'email de confirmation
+     */
     public function store(Request $request)
     {
-        // 1. On récupère le panier concerné
+        // 1. Récupération du panier concerné
         $panier = DailyBasket::findOrFail($request->daily_basket_id);
 
         // 2. Validation des données du formulaire
@@ -46,7 +54,7 @@ class ReservationController extends Controller
             'pickup_slot.required' => 'Veuillez choisir un créneau de retrait.',
         ]);
 
-        // 3. Protection anti-spam : limiter les réservations par email
+        // 3. Anti-spam : limiter les réservations par email
         $resasRecentes = Reservation::where('email', $request->email)
             ->where('created_at', '>=', now()->subDay())
             ->count();
@@ -64,16 +72,63 @@ class ReservationController extends Controller
                 ->withErrors(['quantity' => 'Il ne reste que ' . $panier->remainingStock() . ' panier(s) disponible(s).']);
         }
 
-        // 5. On complète les données et on enregistre
-        $donnees['pickup_date'] = $panier->date;
-        $donnees['status'] = 'en_attente';
-        $donnees['user_id'] = auth()->id(); // null si pas connecté
+        // 5. Préparation des données + génération du token de confirmation
+        $donnees['pickup_date']         = $panier->date;
+        $donnees['status']              = 'en_attente';
+        $donnees['user_id']             = auth()->id();
+        $donnees['confirmation_token']  = Str::random(64);
 
-        Reservation::create($donnees);
+        // 6. Création de la réservation
+        $reservation = Reservation::create($donnees);
 
-        // 6. Redirection avec message de confirmation
+        // 7. Envoi de l'email de confirmation avec lien magique
+        try {
+            Mail::to($reservation->email)->send(new ReservationConfirmation($reservation, $panier));
+        } catch (\Exception $e) {
+            // En cas d'échec d'envoi, on log mais on ne bloque pas la réservation
+            \Log::error('Échec envoi email réservation #' . $reservation->id . ' : ' . $e->getMessage());
+        }
+
+        // 8. Redirection avec message
         return redirect()
             ->route('panier.show')
-            ->with('success', 'Votre réservation a bien été enregistrée ! Nous vous attendons pour le retrait.');
+            ->with('success', 'Votre réservation a été enregistrée ! Un email vient de vous être envoyé. Cliquez sur le lien qu\'il contient pour la confirmer définitivement.');
+    }
+
+    /**
+     * Confirme une réservation via le lien magique reçu par email
+     */
+    public function confirm(string $token)
+    {
+        $reservation = Reservation::where('confirmation_token', $token)->first();
+
+        // Token invalide ou réservation introuvable
+        if (! $reservation) {
+            return view('reservations.confirmation-result', [
+                'success' => false,
+                'message' => 'Ce lien de confirmation n\'est pas valide ou a déjà été utilisé.',
+            ]);
+        }
+
+        // Déjà confirmée
+        if ($reservation->confirmed_at !== null) {
+            return view('reservations.confirmation-result', [
+                'success' => true,
+                'message' => 'Votre réservation était déjà confirmée. À très vite !',
+                'reservation' => $reservation,
+                'alreadyConfirmed' => true,
+            ]);
+        }
+
+        // Confirmation effective
+        $reservation->confirmed_at = now();
+        $reservation->status = 'confirmee';
+        $reservation->save();
+
+        return view('reservations.confirmation-result', [
+            'success' => true,
+            'message' => 'Votre réservation est confirmée ! Nous vous attendons pour le retrait.',
+            'reservation' => $reservation,
+        ]);
     }
 }

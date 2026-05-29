@@ -10,10 +10,12 @@ class Reservation extends Model
     protected $fillable = [
         'user_id', 'daily_basket_id', 'nom', 'prenom', 'telephone',
         'email', 'quantity', 'pickup_date', 'pickup_slot', 'status', 'message',
+        'confirmation_token', 'confirmed_at',
     ];
 
     protected $casts = [
-        'pickup_date' => 'date',
+        'pickup_date'  => 'date',
+        'confirmed_at' => 'datetime',
     ];
 
     public function dailyBasket(): BelongsTo

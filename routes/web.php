@@ -21,6 +21,7 @@ Route::post('/panier-du-jour', [ReservationController::class, 'store'])->name('r
 Route::get('/contact', [ContactController::class, 'show'])->name('contact.show');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 Route::get('/promotions', [PromotionController::class, 'index'])->name('promotions.index');
+Route::get('/reservation/confirmer/{token}', [App\Http\Controllers\ReservationController::class, 'confirm'])->name('reservation.confirm');
 
 Route::view('/qui-sommes-nous', 'pages.qui-sommes-nous')->name('qui-sommes-nous');
 Route::view('/mentions-legales', 'pages.mentions-legales')->name('mentions-legales');
