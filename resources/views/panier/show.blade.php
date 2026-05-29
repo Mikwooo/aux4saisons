@@ -35,12 +35,6 @@
             </div>
         </div>
 
-        {{-- Message de confirmation après réservation --}}
-        @if(session('success'))
-            <div class="alert-success">
-                ✅ {{ session('success') }}
-            </div>
-        @endif
 
         {{-- Le formulaire de réservation --}}
         @if($panierDuJour->remainingStock() > 0)

@@ -14,10 +14,25 @@
 <body>
     @include('partials.nav')
 
+    @if(session('success') || session('error'))
+        <div id="toast-notification" class="toast {{ session('success') ? 'toast-success' : 'toast-error' }}">
+            <span class="toast-icon">{{ session('success') ? '✓' : '⚠' }}</span>
+            <span class="toast-message">{{ session('success') ?? session('error') }}</span>
+            <button type="button" class="toast-close" onclick="document.getElementById('toast-notification').remove()">×</button>
+        </div>
+        <script>
+            setTimeout(function(){
+                var t = document.getElementById('toast-notification');
+                if (!t) return;
+                t.classList.add('toast-out');
+                setTimeout(function(){ if (t) t.remove(); }, 400);
+            }, 6000);
+        </script>
+    @endif
+
     <main>
         @yield('content')
     </main>
-
     @include('partials.footer')
     <script>
     document.addEventListener('click', function(e) {
