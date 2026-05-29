@@ -19,5 +19,12 @@
     </main>
 
     @include('partials.footer')
+    <script>
+    document.addEventListener('click', function(e) {
+        document.querySelectorAll('.account-dropdown.open').forEach(function(dropdown) {
+            if (!dropdown.parentElement.contains(e.target)) dropdown.classList.remove('open');
+        });
+    });
+    </script>
 </body>
 </html>

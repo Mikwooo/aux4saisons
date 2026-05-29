@@ -354,3 +354,73 @@ footer{background:var(--aubergine);color:var(--cream);padding:3rem 2rem 1.5rem}
 .account-dropdown a,.account-dropdown button{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:6px;color:#2a2620;text-decoration:none;font:inherit;background:none;border:none;cursor:pointer}
 .account-dropdown a:hover,.account-dropdown button:hover{background:#f6f0e4;color:#c1502e}
 .account-dropdown form{margin:0}
+
+/* === Patch menu compte connecté === */
+.account-toggle{
+  background:var(--terracotta) !important;
+  color:#fff !important;
+  padding:.55rem 1.2rem;
+  border-radius:40px;
+  font-weight:600;
+  font-size:.9rem;
+  border:none;
+  cursor:pointer;
+  transition:transform .2s, background .2s;
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+}
+.account-toggle:hover{
+  background:var(--terracotta-soft) !important;
+  transform:translateY(-2px);
+}
+.account-dropdown{
+  margin-top:6px;
+  border-color:var(--cream-deep);
+  box-shadow:0 8px 28px rgba(0,0,0,.10);
+  padding:8px;
+}
+.account-dropdown a, .account-dropdown button{
+  padding:11px 14px;
+  font-size:.92rem;
+  transition:background .15s, color .15s;
+}
+.account-dropdown a:hover, .account-dropdown button:hover{
+  background:var(--cream-deep);
+  color:var(--terracotta);
+}
+
+/* === Patch menu compte connecté === */
+.account-toggle{
+  background:var(--terracotta) !important;
+  color:#fff !important;
+  padding:.55rem 1.2rem;
+  border-radius:40px;
+  font-weight:600;
+  font-size:.9rem;
+  border:none;
+  cursor:pointer;
+  transition:transform .2s, background .2s;
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+}
+.account-toggle:hover{
+  background:var(--terracotta-soft) !important;
+  transform:translateY(-2px);
+}
+.account-dropdown{
+  margin-top:6px;
+  border-color:var(--cream-deep);
+  box-shadow:0 8px 28px rgba(0,0,0,.10);
+  padding:8px;
+}
+.account-dropdown a, .account-dropdown button{
+  padding:11px 14px;
+  font-size:.92rem;
+  transition:background .15s, color .15s;
+}
+.account-dropdown a:hover, .account-dropdown button:hover{
+  background:var(--cream-deep);
+  color:var(--terracotta);
+}
