@@ -1,11 +1,37 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ReservationController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\PromotionController;
+use App\Http\Controllers\ProfileController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+/*
+|--------------------------------------------------------------------------
+| Routes publiques du site
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/', [HomeController::class, 'index'])->name('accueil');
+Route::get('/produits', [ProductController::class, 'index'])->name('produits.index');
+Route::get('/panier-du-jour', [ReservationController::class, 'show'])->name('panier.show');
+Route::post('/panier-du-jour', [ReservationController::class, 'store'])->name('reservation.store');
+Route::get('/contact', [ContactController::class, 'show'])->name('contact.show');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::get('/promotions', [PromotionController::class, 'index'])->name('promotions.index');
+
+Route::view('/qui-sommes-nous', 'pages.qui-sommes-nous')->name('qui-sommes-nous');
+Route::view('/mentions-legales', 'pages.mentions-legales')->name('mentions-legales');
+Route::view('/politique-confidentialite', 'pages.politique-confidentialite')->name('politique-confidentialite');
+Route::view('/conditions-reservation', 'pages.conditions-reservation')->name('conditions-reservation');
+
+/*
+|--------------------------------------------------------------------------
+| Espace client connecté (Breeze)
+|--------------------------------------------------------------------------
+*/
 
 Route::get('/dashboard', function () {
     return view('dashboard');
