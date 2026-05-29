@@ -1,29 +1,25 @@
-<x-app-layout>
+<x-mon-compte-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
+        Mon profil
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
-                </div>
-            </div>
-        </div>
+    <div class="auth-section">
+        <h3>Informations personnelles</h3>
+        <p style="color:#6b6453;font-size:.9rem;margin-bottom:1.5rem">Mettez à jour votre nom et votre adresse email.</p>
+        @include('profile.partials.update-profile-information-form')
     </div>
-</x-app-layout>
+
+    <div class="auth-section">
+        <h3>Mot de passe</h3>
+        <p style="color:#6b6453;font-size:.9rem;margin-bottom:1.5rem">Choisissez un mot de passe long et difficile à deviner.</p>
+        @include('profile.partials.update-password-form')
+    </div>
+
+    <div class="auth-section">
+        <h3 style="color:var(--terracotta)">Supprimer le compte</h3>
+        <p style="color:#6b6453;font-size:.9rem;margin-bottom:1.5rem">
+            Une fois votre compte supprimé, toutes vos données seront définitivement perdues. Téléchargez ce que vous souhaitez conserver avant de supprimer.
+        </p>
+        @include('profile.partials.delete-user-form')
+    </div>
+</x-mon-compte-layout>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Aux 4 Saisons') — Mon compte</title>
+    <title>{{ $title ?? 'Aux 4 Saisons' }} — Espace client</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,13 +14,17 @@
 <body>
     @include('partials.nav')
     <main class="auth-wrap">
-        @isset($header)
-            <div class="auth-header">{{ $header }}</div>
-        @endisset
-        <div class="auth-card auth-card-wide">
+        <div class="auth-card">
             {{ $slot }}
         </div>
     </main>
     @include('partials.footer')
+    <script>
+    document.addEventListener('click', function(e) {
+        document.querySelectorAll('.account-dropdown.open').forEach(function(dropdown) {
+            if (!dropdown.parentElement.contains(e.target)) dropdown.classList.remove('open');
+        });
+    });
+    </script>
 </body>
 </html>
