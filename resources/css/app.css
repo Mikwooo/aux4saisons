@@ -424,3 +424,100 @@ footer{background:var(--aubergine);color:var(--cream);padding:3rem 2rem 1.5rem}
   background:var(--cream-deep);
   color:var(--terracotta);
 }
+
+/* ============================================
+   Pages d'authentification (Breeze)
+   ============================================ */
+.auth-wrap{max-width:1100px;margin:3rem auto;padding:0 1.5rem}
+.auth-card{background:#fff;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.08);padding:2.5rem;max-width:480px;margin:0 auto}
+.auth-card-wide{max-width:760px}
+.auth-card h2{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:600;color:var(--olive-deep);margin-bottom:1.5rem;letter-spacing:-.01em}
+.auth-card h3{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--olive-deep);margin-bottom:.5rem}
+.auth-card p.intro{color:#6b6453;margin-bottom:1.5rem;font-size:.95rem;line-height:1.5}
+.auth-header{font-family:'Fraunces',serif;font-size:2rem;color:var(--olive-deep);margin-bottom:1.5rem;text-align:center}
+
+/* Inputs */
+.auth-card input[type="text"],
+.auth-card input[type="email"],
+.auth-card input[type="password"],
+.auth-card input[type="tel"],
+.auth-card textarea,
+.auth-card select{
+  width:100%;
+  padding:.85rem 1rem;
+  border:1.5px solid var(--cream-deep);
+  border-radius:10px;
+  font-family:'Outfit',sans-serif;
+  font-size:.95rem;
+  color:var(--ink);
+  background:#fff;
+  transition:border-color .2s, box-shadow .2s;
+}
+.auth-card input:focus,
+.auth-card textarea:focus,
+.auth-card select:focus{
+  outline:none;
+  border-color:var(--olive);
+  box-shadow:0 0 0 3px rgba(90,107,59,.12);
+}
+.auth-card label{
+  display:block;
+  font-weight:500;
+  font-size:.9rem;
+  color:var(--olive-deep);
+  margin-bottom:.4rem;
+}
+.auth-card .field{margin-bottom:1.2rem}
+.auth-card .error{color:var(--terracotta);font-size:.85rem;margin-top:.4rem}
+
+/* Boutons */
+.auth-card button[type="submit"],
+.auth-card .btn-auth{
+  background:var(--olive);
+  color:var(--cream);
+  padding:.85rem 1.7rem;
+  border-radius:44px;
+  border:none;
+  font-family:'Outfit',sans-serif;
+  font-weight:600;
+  font-size:.95rem;
+  cursor:pointer;
+  transition:background .2s, transform .2s;
+  text-decoration:none;
+  display:inline-block;
+}
+.auth-card button[type="submit"]:hover,
+.auth-card .btn-auth:hover{
+  background:var(--olive-deep);
+  transform:translateY(-2px);
+}
+.auth-card .btn-danger{background:var(--terracotta)}
+.auth-card .btn-danger:hover{background:var(--terracotta-soft)}
+
+/* Liens secondaires */
+.auth-card .auth-link{color:var(--olive);text-decoration:underline;font-size:.9rem}
+.auth-card .auth-link:hover{color:var(--terracotta)}
+.auth-card .auth-footer{margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--cream-deep);text-align:center;font-size:.9rem;color:#6b6453}
+
+/* Checkbox "se souvenir" */
+.auth-card .checkbox-row{display:flex;align-items:center;gap:.5rem;margin:1rem 0;font-size:.9rem;color:#6b6453}
+.auth-card .checkbox-row input[type="checkbox"]{width:auto;padding:0;accent-color:var(--olive)}
+
+/* Bouton ghost (annuler) */
+.auth-card .btn-ghost-auth{
+  background:none;
+  color:var(--olive-deep);
+  border:1.5px solid var(--olive);
+  padding:.85rem 1.7rem;
+  border-radius:44px;
+  font-family:'Outfit',sans-serif;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .2s, color .2s;
+  text-decoration:none;
+  display:inline-block;
+}
+.auth-card .btn-ghost-auth:hover{background:var(--olive);color:var(--cream)}
+
+/* Sections du profil */
+.auth-section{background:#fff;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.05);padding:2rem;margin-bottom:1.5rem}
