@@ -1,30 +1,25 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
-    </div>
+    <h2>Vérification de votre email</h2>
+    <p class="intro">
+        Merci pour votre inscription ! Avant de commencer, pourriez-vous vérifier votre adresse email en cliquant sur le lien que nous venons de vous envoyer ? Si vous n'avez rien reçu, nous pouvons vous renvoyer un email.
+    </p>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 font-medium text-sm text-green-600">
-            {{ __('A new verification link has been sent to the email address you provided during registration.') }}
+        <div style="background:#f6f0e4;color:var(--olive-deep);padding:.8rem 1rem;border-radius:10px;margin-bottom:1rem;font-size:.9rem">
+            Un nouveau lien de vérification a été envoyé à l'adresse email que vous avez indiquée lors de votre inscription.
         </div>
     @endif
 
-    <div class="mt-4 flex items-center justify-between">
-        <form method="POST" action="{{ route('verification.send') }}">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.5rem;flex-wrap:wrap">
+        <form method="POST" action="{{ route('verification.send') }}" style="display:inline">
             @csrf
-
-            <div>
-                <x-primary-button>
-                    {{ __('Resend Verification Email') }}
-                </x-primary-button>
-            </div>
+            <button type="submit">Renvoyer l'email de vérification</button>
         </form>
 
-        <form method="POST" action="{{ route('logout') }}">
+        <form method="POST" action="{{ route('logout') }}" style="display:inline;margin:0">
             @csrf
-
-            <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                {{ __('Log Out') }}
+            <button type="submit" class="auth-link" style="background:none;border:none;cursor:pointer;font:inherit">
+                Se déconnecter
             </button>
         </form>
     </div>
