@@ -10,8 +10,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
-use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
+use App\Filament\Widgets\BonjourWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -28,8 +27,14 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path(env('FILAMENT_PATH', 'admin'))
             ->login()
+            ->brandName('Aux 4 Saisons')
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::hex('#5a6b3b'),  // Vert olive primeur
+                'danger'  => Color::hex('#c1502e'),  // Terracotta
+                'success' => Color::hex('#5a6b3b'),  // Vert olive
+                'warning' => Color::Amber,
+                'info'    => Color::Blue,
+                'gray'    => Color::Stone,
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -38,8 +43,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
+                BonjourWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,
