@@ -1,58 +1,227 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🍅 Aux 4 Saisons — Site web pour primeur
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)](https://www.php.net)
+[![Filament](https://img.shields.io/badge/Filament-v4-F59E0B?logoColor=white)](https://filamentphp.com)
+[![MariaDB](https://img.shields.io/badge/MariaDB-11-003545?logo=mariadb&logoColor=white)](https://mariadb.org)
+[![Tests](https://img.shields.io/badge/PHPUnit-29%20passing-success?logo=php&logoColor=white)](#-tests)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## About Laravel
+> Plateforme web complète pour **Aux 4 Saisons**, un commerce de primeur situé à Sedan (Ardennes). Le site offre un catalogue de produits, un système de réservation Click & Collect avec confirmation par email, et un back-office complet pour la gérante.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**[🇬🇧 English version](README.en.md)**
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 📸 Aperçu
 
-## Learning Laravel
+### Site public
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Page d'accueil | Panier du jour |
+|:---:|:---:|
+| ![Accueil](docs/screenshots/01-accueil.png) | ![Panier du jour](docs/screenshots/02-panier-du-jour.png) |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Back-office administrateur
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Tableau de bord | Gestion des réservations |
+|:---:|:---:|
+| ![Dashboard admin](docs/screenshots/03-dashboard-admin.png) | ![Table réservations](docs/screenshots/04-table-reservations.png) |
 
-## Agentic Development
+### Fonctionnalités avancées
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Email de confirmation | Tests automatisés |
+|:---:|:---:|
+| ![Email Mailtrap](docs/screenshots/05-email-confirmation.png) | ![Tests passing](docs/screenshots/06-tests-passing.png) |
+
+---
+
+## ✨ Fonctionnalités
+
+### Côté public
+
+- 🛍️ **Catalogue produits** filtrable par catégorie
+- 🥗 **Panier du jour** avec réservation Click & Collect
+- 📧 **Confirmation par email** via lien magique (token cryptographique)
+- ⏱️ **Auto-annulation** des réservations non confirmées au bout de 3 heures
+- 🔥 **Promotions** activables depuis le back-office
+- 📨 **Formulaire de contact** relié à la base de données
+- 👤 **Espace client** (inscription, profil, historique)
+
+### Côté administrateur (back-office Filament)
+
+- 📊 **Tableau de bord** personnalisé avec widget de bienvenue
+- 📦 **Gestion CRUD** des produits, paniers, réservations, promotions, catégories et messages
+- 🏷️ **Statuts colorés** des réservations avec filtres rapides
+- ✅ **Suivi des confirmations email** (colonne dédiée + filtres)
+- 📷 **Upload d'images** avec disque public configuré
+- 🔐 **Accès strictement réservé aux administrateurs** (rôle `admin`)
+
+---
+
+## 🛠️ Stack technique
+
+| Catégorie | Technologie |
+|---|---|
+| **Backend** | Laravel 13, PHP 8.4 |
+| **Back-office** | Filament v4 |
+| **Frontend** | Blade, Vite, Tailwind, CSS sur-mesure |
+| **Authentification** | Laravel Breeze + rôles personnalisés |
+| **Base de données** | MariaDB 11 |
+| **Emails** | SMTP (Mailtrap en dev, Resend prévu en prod) |
+| **Tests** | PHPUnit avec SQLite en mémoire |
+| **Versioning** | Git |
+
+---
+
+## 🔒 Sécurité
+
+Une **défense en profondeur** à plusieurs niveaux :
+
+**Côté serveur**
+- Validation systématique côté serveur avec règles personnalisées
+- Protection CSRF sur tous les formulaires
+- Requêtes préparées via Eloquent (anti-injection SQL)
+- Hachage des mots de passe (bcrypt)
+- Vérification d'email obligatoire à l'inscription (`MustVerifyEmail`)
+- Contrôle d'accès par rôle (`canAccessPanel()` sur Filament)
+- Anti-spam métier (3 réservations max / email / 24h)
+
+**Rate limiting**
+- 5 tentatives/min pour les routes d'authentification (anti-bruteforce)
+- 3 envois/min pour les formulaires (anti-spam)
+- Page d'erreur 429 personnalisée
+
+**Côté client (en-têtes HTTP)**
+- `X-Frame-Options: DENY` (anti-clickjacking)
+- `X-Content-Type-Options: nosniff` (anti-MIME sniffing)
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy` (caméra, micro, géoloc désactivés)
+- `Strict-Transport-Security` (HTTPS forcé en production)
+
+**Production**
+- URL du back-office configurable via env (`FILAMENT_PATH`)
+- Seeder admin reproductible
+- Variables sensibles isolées dans `.env`
+
+---
+
+## 🧪 Tests
+
+Le projet compte **29 tests automatisés** couvrant l'authentification, la sécurité par rôle, l'anti-spam et le workflow d'emails transactionnels.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Tests couverts :
+- Authentification (login, register, mot de passe oublié, vérification email)
+- Gestion du profil utilisateur
+- Réservations valides enregistrées en base
+- Envoi d'email de confirmation (avec `Mail::fake()`)
+- Anti-spam : refus à la 4ᵉ réservation du même email/24h
+- Sécurité : un client normal ne peut pas accéder à `/admin` (403)
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🚀 Installation locale
 
-## Code of Conduct
+### Prérequis
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- PHP 8.4+
+- Composer 2.x
+- Node.js 18+ et npm
+- MariaDB 11 (ou MySQL 8)
 
-## Security Vulnerabilities
+### Étapes
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# 1. Cloner le dépôt
+git clone https://github.com/Mikwooo/aux4saisons.git
+cd aux4saisons
 
-## License
+# 2. Installer les dépendances
+composer install
+npm install
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# 3. Préparer l'environnement
+cp .env.example .env
+php artisan key:generate
+
+# 4. Configurer la base de données dans .env, puis :
+php artisan migrate
+
+# 5. Créer un compte admin
+php artisan db:seed --class=AdminUserSeeder
+
+# 6. Lien symbolique pour les images uploadées
+php artisan storage:link
+
+# 7. Compiler les assets
+npm run build
+
+# 8. Lancer le serveur
+php artisan serve
+```
+
+Le site est accessible sur `http://127.0.0.1:8000` et le back-office sur `http://127.0.0.1:8000/admin`.
+
+---
+
+## 📦 Déploiement
+
+Un fichier [`.env.production.example`](.env.production.example) est fourni avec la **checklist complète** de déploiement. Les étapes principales :
+
+1. Cloner le repo sur le serveur
+2. Copier `.env.production.example` vers `.env` et renseigner les vraies valeurs (DB, SMTP, etc.)
+3. `composer install --no-dev --optimize-autoloader` puis `npm run build`
+4. `php artisan migrate --force && php artisan db:seed --class=AdminUserSeeder`
+5. Configurer le cron du scheduler : `* * * * * cd /chemin && php artisan schedule:run`
+6. Mettre en cache : `config:cache`, `route:cache`, `view:cache`, `event:cache`
+
+---
+
+## 📂 Architecture
+
+```
+app/
+├── Console/Commands/      # Auto-annulation des réservations (scheduler)
+├── Filament/Resources/    # Back-office (6 entités)
+├── Filament/Widgets/      # Widget Bonjour personnalisé
+├── Http/Controllers/      # Controllers métier
+├── Http/Middleware/       # SecurityHeaders + rate limiters
+├── Mail/                  # ReservationConfirmation, ReservationCancelled
+├── Models/                # User, Reservation, DailyBasket, etc.
+└── Providers/             # AppServiceProvider + AdminPanelProvider
+
+database/
+├── factories/             # Pour les tests (DailyBasket, Reservation)
+├── migrations/            # Schéma SQL versionné
+└── seeders/               # AdminUserSeeder
+
+resources/views/
+├── emails/                # Templates HTML des emails
+├── filament/widgets/      # Vues des widgets back-office
+└── partials/              # Nav, footer, composants
+
+tests/Feature/             # Tests d'intégration PHPUnit
+```
+
+---
+
+## 🎓 Contexte
+
+Projet développé dans le cadre d'un **stage de Licence 2 Informatique** à l'**URCA** (Université de Reims Champagne-Ardenne), pour un commerce de proximité réel. Le projet a été pensé dès le départ comme un produit destiné à la mise en ligne, et non comme un simple exercice scolaire.
+
+---
+
+## 👤 Auteur
+
+**Mikail Cildir**
+Étudiant en Licence 2 Informatique — URCA
+📧 [mikail.cildir@aux4saisons.fr](mailto:mikail.cildir@aux4saisons.fr)
+
+---
+
+## 📄 Licence
+
+Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
